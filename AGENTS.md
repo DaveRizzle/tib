@@ -15,4 +15,7 @@ All live pages use Google Appointment Schedules: `https://calendar.app.google/Zy
 ## Other conventions
 - GA tag `G-NSJ5MNTZNF` (gtag) is present on every page.
 - Changes ship as feature/chore branches merged to `main` via PRs (see `chore/swap-booking-link`, `chore/cloudflare-pages-migration`).
-- Deploy: `wrangler pages deploy` targeting project `tib-marketing` (state under `.wrangler/`, which is gitignored). No build step — plain static files.
+- Deploy only through `sh tools/deploy-site.sh --branch=main`. It assembles the
+  public release with `tools/package-site.sh`, which promotes `index-v2.html`
+  to the required root `index.html`, then uploads that release to Cloudflare
+  Pages project `tib-marketing`. Never deploy the repository root directly.
