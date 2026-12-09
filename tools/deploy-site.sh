@@ -19,10 +19,16 @@ if [ ! -s "$release_dir/index.html" ]; then
   exit 1
 fi
 
-if ! cmp -s "$project_root/index-v2.html" "$release_dir/index.html"; then
-  echo "Packaged homepage does not match index-v2.html; deployment refused." >&2
-  exit 1
-fi
+# Packaging adds only the shared responsive assets; verify the rest of the
+# homepage still matches its source before permitting a hosted release.
+node --input-type=module - "$project_root/index-v2.html" "$release_dir/index.html" <<'JS'
+import {readFileSync} from 'node:fs';
+const [source, release] = process.argv.slice(2);
+const adapter = '<link rel="stylesheet" href="/assets/tib-navigation.css">\n<script defer src="/assets/tib-navigation.js"></script>\n';
+if (readFileSync(release,'utf8').replace(adapter,'') !== readFileSync(source,'utf8')) {
+  throw new Error('Packaged homepage does not match source; deployment refused.');
+}
+JS
 
 cd "$project_root"
 npx wrangler pages deploy "$release_dir" --project-name=tib-marketing "$@"

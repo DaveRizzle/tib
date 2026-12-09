@@ -45,4 +45,5 @@ cp "$project_root/blog/index.html" "$destination/blog/index.html"
 cp "$project_root/blog/plan-your-strength-training-week/index.html" \
   "$destination/blog/plan-your-strength-training-week/index.html"
 
+node "$project_root/tools/include-responsive-assets.mjs" "$destination"
 echo "Cloudflare Pages website assembled at $destination"
