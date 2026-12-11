@@ -5,6 +5,8 @@
   --tib-consent-paper: #fff;
   --tib-consent-orange: #ff6500;
   --tib-consent-shadow: 0 14px 44px rgba(16, 18, 22, .22);
+  --tib-consent-inset: 16px;
+  --tib-consent-header-space: var(--nav-height, 74px);
 }
 
 .tib-consent-banner,
@@ -15,8 +17,12 @@
 .tib-consent-banner {
   position: fixed;
   z-index: 2147483000;
-  right: 16px;
-  bottom: 16px;
+  right: var(--tib-consent-inset);
+  bottom: var(--tib-consent-inset);
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--tib-consent-header-space) - 2 * var(--tib-consent-inset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: min(760px, calc(100vw - 32px));
   padding: 18px;
   color: var(--tib-consent-ink);
@@ -112,7 +118,7 @@ footer .tib-consent-settings {
 }
 
 @media (max-width: 560px) {
-  .tib-consent-banner { right: 8px; bottom: 8px; width: calc(100vw - 16px); padding: 16px; }
+  .tib-consent-banner { --tib-consent-inset: 8px; width: calc(100vw - 16px); padding: 16px; }
   .tib-consent-actions { display: grid; grid-template-columns: 1fr; }
   .tib-consent-button { width: 100%; }
   footer .tib-consent-settings { margin: 8px 0 0; }

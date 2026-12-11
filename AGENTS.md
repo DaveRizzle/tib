@@ -34,3 +34,26 @@ All live pages use Google Appointment Schedules: `https://calendar.app.google/Zy
   TIB authored third-party material or remove required licence/copyright notices;
   flag any attribution conflict for David before publishing.
 - Do not rewrite history or erase historical provenance without authorization.
+
+## Release reconciliation — persistent instruction
+
+- Never report that GitHub, testing and production are aligned without checking
+  remote commit IDs, each environment's deployed version and smoke-test results.
+  A local commit, successful push or successful upload alone is not proof.
+- Preserve unrelated working-copy changes. Commit scoped changes to a review
+  branch, push it to GitHub and open a PR; report anything still local-only.
+- Testing may intentionally be ahead of production during review. Record the
+  candidate commit, tested URL, deployment ID (if hosted), results and pending
+  differences. Distinguish local previews from hosted staging.
+- Production promotion requires user approval. Promote the reviewed release
+  from a clean, GitHub-backed checkout using the documented packaging workflow;
+  never deploy an uncommitted working directory or mix unrelated app changes.
+- After promotion, verify the production and testing release provenance and
+  smoke-test navigation, mobile layout, consent, article/booking links and direct
+  route reloads. Account for intended environment-specific configuration; do not
+  overwrite credentials, account settings or database data to make them match.
+- Record deployed commit IDs, deployment URLs/IDs and verification outcomes in
+  the PR/release handoff. If there is drift or a failed check, state it explicitly
+  and reconcile it within the authorized scope before claiming completion.
+- These instructions require verification; they are not automated deployment
+  enforcement. Do not promise that environments can never drift.
