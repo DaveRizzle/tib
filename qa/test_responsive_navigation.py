@@ -4,6 +4,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("TIB_PREVIEW_URL", "http://127.0.0.1:4174")
+BROWSER = os.environ.get("TIB_BROWSER_EXECUTABLE")
 ROUTES = ["/", "/blog/", "/blog/plan-your-strength-training-week/",
           "/privacy-policy/", "/google-workspace-app/", "/google-workspace-app/privacy/"]
 WIDTHS = [320, 390, 768, 1024, 1200, 1280, 1440, 1920]
@@ -11,7 +12,7 @@ WIDTHS = [320, 390, 768, 1024, 1200, 1280, 1440, 1920]
 
 def test_responsive_navigation():
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=BROWSER)
         page = browser.new_page(reduced_motion="reduce")
         for route in ROUTES:
             for width in WIDTHS:
@@ -76,7 +77,7 @@ def test_responsive_navigation():
 
 def test_without_javascript_navigation_is_available():
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=BROWSER)
         page = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 844})
         for route in ROUTES[:4]:
             page.goto(BASE + route)
